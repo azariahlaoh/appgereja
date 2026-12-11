@@ -228,44 +228,46 @@ export default function Basket() {
         </a>
         )}
 
-        {/* List */}
-        <section className="mt-9">
-          <h2 className="mb-3 px-1 font-display text-xl font-bold uppercase tracking-wide text-neutral-400">
-            Peserta
-          </h2>
-          {loadError && <p className="mb-3 px-1 text-sm text-red-400">Gagal memuat daftar. Dicoba lagi otomatis.</p>}
-          {rows === null && !loadError && <p className="px-1 text-sm text-neutral-500">Memuat…</p>}
-          {rows?.length === 0 && <p className="px-1 text-sm text-neutral-500">Belum ada yang daftar.</p>}
-          {rows && rows.length > 0 && (
-            <div className="glass overflow-hidden rounded-[1.75rem]">
-              {/* Header kolom */}
-              <div className="grid grid-cols-[2.5rem_1fr_8.5rem] bg-white/[0.06] font-display text-sm font-bold uppercase tracking-[0.14em] text-neutral-400">
-                <span className="px-2 py-2 text-center">No</span>
-                <span className="border-l border-white/10 px-3 py-2">Nama</span>
-                <span className="border-l border-white/10 px-3 py-2">Komunitas</span>
-              </div>
-              <ol>
-                {rows.map((r, i) => (
-                  <li key={r.id} className="grid grid-cols-[2.5rem_1fr_8.5rem] border-t border-white/10">
-                    <span className="flex items-center justify-center px-2 py-3 font-display text-2xl font-bold leading-none tabular-nums text-lime">
-                      {i + 1}
-                    </span>
-                    <div className="flex min-w-0 flex-col justify-center border-l border-white/10 px-3 py-3">
-                      <p className="break-words font-serif text-[1.45rem] italic leading-[1.1] tracking-[0.005em]">{r.name}</p>
-                      {r.detail && <p className="mt-0.5 break-words text-[13px] leading-snug text-neutral-400">{r.detail}</p>}
-                    </div>
-                    <div className="flex items-center gap-2 border-l border-white/10 px-3 py-3">
-                      <Logo c={r.category} size={26} />
-                      <span className={`font-display text-[0.95rem] font-semibold uppercase leading-[1.05] tracking-wide ${CATEGORY_STYLE[r.category].split(" ")[1]}`}>
-                        {r.category}
+        {/* List: disembunyikan saat reschedule */}
+        {!RESCHEDULED && (
+          <section className="mt-9">
+            <h2 className="mb-3 px-1 font-display text-xl font-bold uppercase tracking-wide text-neutral-400">
+              Peserta
+            </h2>
+            {loadError && <p className="mb-3 px-1 text-sm text-red-400">Gagal memuat daftar. Dicoba lagi otomatis.</p>}
+            {rows === null && !loadError && <p className="px-1 text-sm text-neutral-500">Memuat…</p>}
+            {rows?.length === 0 && <p className="px-1 text-sm text-neutral-500">Belum ada yang daftar.</p>}
+            {rows && rows.length > 0 && (
+              <div className="glass overflow-hidden rounded-[1.75rem]">
+                {/* Header kolom */}
+                <div className="grid grid-cols-[2.5rem_1fr_8.5rem] bg-white/[0.06] font-display text-sm font-bold uppercase tracking-[0.14em] text-neutral-400">
+                  <span className="px-2 py-2 text-center">No</span>
+                  <span className="border-l border-white/10 px-3 py-2">Nama</span>
+                  <span className="border-l border-white/10 px-3 py-2">Komunitas</span>
+                </div>
+                <ol>
+                  {rows.map((r, i) => (
+                    <li key={r.id} className="grid grid-cols-[2.5rem_1fr_8.5rem] border-t border-white/10">
+                      <span className="flex items-center justify-center px-2 py-3 font-display text-2xl font-bold leading-none tabular-nums text-lime">
+                        {i + 1}
                       </span>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-        </section>
+                      <div className="flex min-w-0 flex-col justify-center border-l border-white/10 px-3 py-3">
+                        <p className="break-words font-serif text-[1.45rem] italic leading-[1.1] tracking-[0.005em]">{r.name}</p>
+                        {r.detail && <p className="mt-0.5 break-words text-[13px] leading-snug text-neutral-400">{r.detail}</p>}
+                      </div>
+                      <div className="flex items-center gap-2 border-l border-white/10 px-3 py-3">
+                        <Logo c={r.category} size={26} />
+                        <span className={`font-display text-[0.95rem] font-semibold uppercase leading-[1.05] tracking-wide ${CATEGORY_STYLE[r.category].split(" ")[1]}`}>
+                          {r.category}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </section>
+        )}
       </main>
     </>
   );
