@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CATEGORIES, CATEGORY_LOGO, CATEGORY_STYLE, EVENT_DATE, EVENT_END_HOUR, EVENT_INFO, EVENT_TITLE, FORM_URL, TARGET } from "@/config";
+import { CATEGORIES, CATEGORY_LOGO, CATEGORY_STYLE, EVENT_DATE, EVENT_END_HOUR, EVENT_INFO, EVENT_TITLE, FORM_URL, RESCHEDULED, RESCHEDULE_NOTE, TARGET } from "@/config";
 import PhotoBackground from "@/components/PhotoBackground";
 import type { Peserta } from "@/lib/sheet";
 
@@ -93,8 +93,8 @@ export default function Basket() {
 
   const emoji = EVENT_TITLE.match(/^\p{Extended_Pictographic}/u)?.[0] ?? "";
   const words = EVENT_TITLE.replace(emoji, "").trim().split(" ");
-  const head = words.slice(0, -2).join(" ");
-  const date = words.slice(-2).join(" ");
+  const head = RESCHEDULED ? "Basket" : words.slice(0, -2).join(" ");
+  const date = RESCHEDULED ? "TBA" : words.slice(-2).join(" ");
 
   return (
     <>
@@ -115,7 +115,22 @@ export default function Basket() {
           <span className="glow-text text-lime">{date}</span>
         </h1>
 
-        {/* Jadwal & lokasi */}
+        {/* Jadwal & lokasi (atau banner reschedule) */}
+        {RESCHEDULED ? (
+          <div
+            role="status"
+            className="mt-5 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-4 py-3.5 text-amber-100 backdrop-blur-md"
+          >
+            <p className="flex items-center gap-2 font-display text-xl font-extrabold uppercase tracking-wide text-amber-300">
+              <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <rect x="3" y="4.5" width="18" height="16" rx="3" />
+                <path d="M3 9.5h18M8 3v3M16 3v3" />
+              </svg>
+              Di-reschedule
+            </p>
+            <p className="mt-1 text-[15px] leading-snug">{RESCHEDULE_NOTE}</p>
+          </div>
+        ) : (
         <div className="mt-5 space-y-1.5 text-[15px] text-neutral-200">
           <p className="flex items-center gap-2">
             <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-lime" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -142,6 +157,8 @@ export default function Basket() {
             {EVENT_INFO.place}
           </a>
         </div>
+
+        )}
 
         {/* Counter */}
         <section className="glass mt-6 rounded-[1.75rem] p-5">
@@ -188,6 +205,18 @@ export default function Basket() {
           )}
         </section>
 
+        {RESCHEDULED ? (
+          <div
+            aria-disabled="true"
+            className="mt-5 flex cursor-not-allowed items-center justify-between rounded-2xl border border-white/15 bg-white/10 px-5 py-4 font-display text-2xl font-extrabold uppercase text-neutral-400"
+          >
+            Pendaftaran belum dibuka
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <rect x="5" y="11" width="14" height="9" rx="2" />
+              <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+            </svg>
+          </div>
+        ) : (
         <a
           href={FORM_URL}
           target="_blank"
@@ -197,6 +226,7 @@ export default function Basket() {
           Daftar sekarang
           <Arrow />
         </a>
+        )}
 
         {/* List */}
         <section className="mt-9">

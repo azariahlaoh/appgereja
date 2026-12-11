@@ -1,12 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { EVENT_INFO, EVENT_TITLE } from "@/config";
+import { EVENT_INFO, EVENT_TITLE, RESCHEDULED, RESCHEDULE_NOTE } from "@/config";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/800.css";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 
-const DESCRIPTION = `${EVENT_INFO.when} · ${EVENT_INFO.place}. Lihat siapa yang sudah daftar dan daftar sekarang.`;
+const TITLE = RESCHEDULED ? "🏀 Basket — Di-reschedule" : EVENT_TITLE;
+const DESCRIPTION = RESCHEDULED
+  ? RESCHEDULE_NOTE
+  : `${EVENT_INFO.when} · ${EVENT_INFO.place}. Lihat siapa yang sudah daftar dan daftar sekarang.`;
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -14,10 +17,10 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: EVENT_TITLE,
+  title: TITLE,
   description: DESCRIPTION,
   openGraph: {
-    title: EVENT_TITLE,
+    title: TITLE,
     description: DESCRIPTION,
     images: [{ url: "/bg/1.jpg", width: 640, height: 520 }],
     locale: "id_ID",

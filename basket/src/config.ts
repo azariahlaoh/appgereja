@@ -1,6 +1,12 @@
 export const EVENT_TITLE = "🏀 Basket 11 Dec";
 export const TARGET = 15;
 
+// Saklar reschedule: true = banner "di-reschedule" + tombol daftar dinonaktifkan.
+// Kalau jadwal baru sudah ada: isi EVENT_* di bawah, lalu set false.
+export const RESCHEDULED = true;
+export const RESCHEDULE_NOTE =
+  "Basket 11 Des di-reschedule. Pendaftaran belum dibuka, jadwal baru akan diumumkan.";
+
 // Tanggal event (WIB) untuk hitung mundur.
 export const EVENT_DATE = "2026-12-11"; // YYYY-MM-DD
 export const EVENT_END_HOUR = 20; // setelah jam ini (WIB) dianggap selesai
