@@ -6,8 +6,9 @@ import SaveToken from "./SaveToken";
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false } };
 
-export default async function MemberPage({ params }: { params: Promise<{ token: string }> }) {
+export default async function MemberPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ hadir?: string }> }) {
   const { token } = await params;
+  const { hadir } = await searchParams;
   if (!/^[\w-]{10,40}$/.test(token)) notFound();
   const supabase = db();
   const { data: m } = await supabase.from("members").select("full_name").eq("token", token).maybeSingle();
@@ -21,6 +22,7 @@ export default async function MemberPage({ params }: { params: Promise<{ token: 
   return (
     <div className="space-y-6">
       <SaveToken token={token} />
+      {hadir === "1" && <p className="rounded-xl bg-green-600/20 p-3 text-center text-sm">✅ Kehadiranmu hari ini sudah tercatat. Selamat beribadah!</p>}
       <div className="text-center">
         <p className="text-sm text-[#9aa5b8]">Halo,</p>
         <h1 className="text-2xl font-bold">{m.full_name}</h1>
