@@ -22,8 +22,18 @@ MVP check-in ibadah: daftar → dapat QR → di-scan staff. 100% gratis (Vercel 
 | `/m/[token]` | QR pribadi + pengumuman |
 | `/guest` | Tamu, langsung tercatat hadir |
 | `/scan` | Staff (PIN): scanner USB/kamera |
+| `/tampil-qr` | Staff (PIN): QR pintu masuk di layar, untuk check-in mandiri |
+| `/in?k=...` | Tujuan QR pintu: jemaat check-in sendiri (pakai token di HP-nya) |
 | `/pengumuman` | Daftar publik |
 | `/admin` | Staff (PIN): pengumuman + rekap |
+
+## Check-in mandiri (jemaat scan QR pintu)
+
+1. Staff buka `/tampil-qr` di laptop/tablet/proyektor dan biarkan terbuka di pintu masuk.
+2. Jemaat scan QR itu dengan kamera HP → `/in` mencatat hadir memakai token yang tersimpan di HP-nya.
+3. HP belum punya token: tombol Daftar (langsung tercatat hadir setelah daftar) atau Tamu.
+4. Kode di QR berganti tiap 5 menit (berlaku 5-10 menit), jadi foto QR tidak bisa dipakai check-in dari rumah.
+5. Kalau jemaat memakai browser lain dari tempat daftar, token tidak ada: staff cari namanya di `/admin` lalu kirim ulang QR.
 
 ## Catatan keputusan
 
@@ -42,4 +52,5 @@ MVP check-in ibadah: daftar → dapat QR → di-scan staff. 100% gratis (Vercel 
 5. Ketik `GY:ngawur` → MERAH. Layar balik siap scan ±2 detik.
 6. "Tambah guest" (nama) → counter +1; `/guest` form publik juga tercatat.
 7. `/admin` → buat pengumuman pinned → tampil di `/pengumuman` & `/m/...`; rekap hari ini cocok.
-8. Kamera: buka `/m/<token>` di HP A, scan dari `/scan` di HP B ("Pakai kamera").
+8. Check-in mandiri: buka `/tampil-qr` (staff) di laptop, scan QR-nya dengan HP yang sudah punya token → hijau. Tunggu >10 menit lalu scan foto QR lama → merah "kedaluwarsa".
+9. Kamera: buka `/m/<token>` di HP A, scan dari `/scan` di HP B ("Pakai kamera").

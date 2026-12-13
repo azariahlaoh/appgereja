@@ -88,6 +88,7 @@ export default function Scanner({ initial }: { initial: Stats }) {
         }}
       />
 
+      <a href="/tampil-qr" className="btn-ghost block">Tampilkan QR masuk (check-in mandiri)</a>
       <button onClick={() => setCamera((c) => !c)} className="btn-ghost w-full">{camera ? "Tutup kamera" : "Pakai kamera"}</button>
       {camera && (
         <div className="overflow-hidden rounded-2xl">

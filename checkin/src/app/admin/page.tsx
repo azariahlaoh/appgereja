@@ -59,7 +59,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Admin</h1>
-        <form action={logoutStaff}><button className="btn-ghost text-sm">Keluar</button></form>
+        <div className="flex gap-2"><a href="/tampil-qr" className="btn-ghost text-sm">QR masuk</a><form action={logoutStaff}><button className="btn-ghost text-sm">Keluar</button></form></div>
       </div>
 
       <section className="space-y-3">

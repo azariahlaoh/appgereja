@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { nanoid } from "nanoid";
 import { db } from "@/lib/db";
 import { normalizePhone, str } from "@/lib/util";
+import { gateCodeValid } from "@/lib/gate";
+import { recordAttendance } from "@/lib/attendance";
 
 export type DaftarState = { error?: string } | null;
 
@@ -33,16 +35,25 @@ export async function daftar(_prev: DaftarState, fd: FormData): Promise<DaftarSt
   const { data: existing } = await supabase.from("members").select("id, token, type").eq("phone", phone).maybeSingle();
 
   let token: string;
+  let member: { id: string; full_name: string };
   if (existing) {
     // Guest yang kemudian daftar dengan WA sama -> upgrade record yang ada.
     if (existing.type !== "guest") return { error: "No. WA ini sudah terdaftar. Minta QR ke staff ya." };
     const { error } = await supabase.from("members").update({ ...row, type: "member" }).eq("id", existing.id);
     if (error) return { error: "Gagal menyimpan, coba lagi." };
     token = existing.token;
+    member = { id: existing.id, full_name };
   } else {
     token = nanoid(21);
-    const { error } = await supabase.from("members").insert({ ...row, token, type: "member" });
-    if (error) return { error: "Gagal menyimpan, coba lagi." };
+    const { data, error } = await supabase.from("members").insert({ ...row, token, type: "member" }).select("id").single();
+    if (error || !data) return { error: "Gagal menyimpan, coba lagi." };
+    member = { id: data.id, full_name };
   }
-  redirect(`/m/${token}`);
+
+  // Daftar lewat QR pintu masuk yang masih berlaku -> sekalian tercatat hadir.
+  let hadir = false;
+  if (gateCodeValid(str(fd.get("k"), 40))) {
+    try { hadir = (await recordAttendance(member, "self")).status !== "unknown"; } catch {}
+  }
+  redirect(`/m/${token}${hadir ? "?hadir=1" : ""}`);
 }
