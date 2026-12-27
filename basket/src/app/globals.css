@@ -1,36 +1,57 @@
 @import "tailwindcss";
 
+/* Token Retro-OS: abu, putih, biru, merah */
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Instrument Serif", "Playfair Display", Georgia, serif;
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --color-lime: #d4ff1f;
+  --font-sans: Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-pixel: "Jersey 10", "Courier New", monospace;
+  --color-ink: #111111;
+  --color-face: #ece9e4;
+  --color-paper: #f7f7f5;
+  --color-os-gray: #a0a0a0;
+  --color-os-blue: #0078d7;
+  --color-os-red: #e81123;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: #05060a;
-  color: #f5f5f7;
+  background: #f0f0f0;
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
 }
 
-/* Glass: blur + tint + garis tepi terang di atas */
-.glass {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 20px 50px -20px rgba(0, 0, 0, 0.8);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
+/* Jendela: garis hitam + bevel terang/gelap di dalam */
+.window {
+  background: var(--color-face);
+  border: 2px solid var(--color-ink);
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #a0a0a0;
+  padding: 4px;
 }
 
-.glow-text {
-  text-shadow: 0 0 28px rgba(212, 255, 31, 0.55);
+.bevel {
+  border: 2px solid var(--color-ink);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.75), inset -2px -2px 0 rgba(0, 0, 0, 0.28);
+}
+
+.button {
+  background: var(--color-os-blue);
+  color: #ffffff;
+}
+.button:hover { background: #0068bd; }
+.button:active { box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.35), inset -2px -2px 0 rgba(255, 255, 255, 0.4); }
+.button:focus-visible { outline: 2px dashed #ffffff; outline-offset: -8px; }
+
+/* Area cekung untuk isi (daftar, progress) */
+.sunken {
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  box-shadow: inset 2px 2px 0 #a0a0a0;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0 1px, transparent 1px 4px);
 }
 
 /* Foto latar auto-scroll */
@@ -54,9 +75,9 @@ body {
   inset: -50%;
   width: 200%;
   height: 200%;
-  opacity: 0.2;
-  mix-blend-mode: screen;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   background-size: 260px 260px;
   animation: grain-shift 1s steps(8) infinite;
 }

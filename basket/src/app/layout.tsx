@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { EVENT_INFO, EVENT_TITLE, RESCHEDULED, RESCHEDULE_NOTE } from "@/config";
-import "@fontsource/barlow-condensed/700.css";
-import "@fontsource/barlow-condensed/800.css";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/jersey-10/400.css";
+import "@fontsource/roboto/400.css";
+import "@fontsource/roboto/500.css";
+import "@fontsource/roboto/700.css";
 import "./globals.css";
 
 const TITLE = RESCHEDULED ? "🏀 Basket — Di-reschedule" : EVENT_TITLE;
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b0f17" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0078d7" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
