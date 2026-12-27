@@ -1,38 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { CATEGORIES, CATEGORY_LOGO, EVENT_DATE, EVENT_END_HOUR, EVENT_INFO, EVENT_TITLE, FORM_URL, RESCHEDULED, RESCHEDULE_NOTE, TARGET } from "@/config";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { CATEGORIES, CATEGORY_LOGO, CATEGORY_STYLE, EVENT_DATE, EVENT_END_HOUR, EVENT_INFO, EVENT_TITLE, FORM_URL, RESCHEDULED, RESCHEDULE_NOTE, TARGET } from "@/config";
 import PhotoBackground from "@/components/PhotoBackground";
 import type { Peserta } from "@/lib/sheet";
 
 const REFRESH_MS = 30_000;
 
-// Jendela Retro-OS. Tombol di title bar cuma hiasan.
-function Window({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
+function Arrow() {
   return (
-    <section className={`window ${className}`}>
-      <div className="flex items-center justify-between gap-2 bg-os-blue py-1 pl-2.5 pr-1 text-white">
-        <h2 className="truncate font-pixel text-2xl leading-6">{title}</h2>
-        <span aria-hidden className="flex shrink-0 gap-1">
-          {["M2 9h7", "M2 2.5h7M2 2v7h7V2", "M2 2l7 7M9 2l-7 7"].map((d) => (
-            <span key={d} className="bevel grid h-6 w-6 place-items-center bg-face text-ink">
-              <svg viewBox="0 0 11 11" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" shapeRendering="crispEdges">
-                <path d={d} />
-              </svg>
-            </span>
-          ))}
-        </span>
-      </div>
-      {children}
-    </section>
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 12h15M13 5l7 7-7 7" />
+    </svg>
   );
 }
-
-// Logo College (putih) dan Cool (lavender) digelapkan supaya terbaca di latar terang.
-const LOGO_FILTER: Partial<Record<(typeof CATEGORIES)[number], string>> = {
-  College: "brightness(0)",
-  Cool: "brightness(0.45) saturate(1.8)",
-};
 
 function Logo({ c, size }: { c: (typeof CATEGORIES)[number]; size: number }) {
   const src = CATEGORY_LOGO[c];
@@ -40,12 +21,21 @@ function Logo({ c, size }: { c: (typeof CATEGORIES)[number]; size: number }) {
     // Belum bergabung: bullet point polos
     return (
       <span className="grid shrink-0 place-items-center" style={{ width: size, height: size }}>
-        <span className="h-2 w-2 bg-ink" />
+        <span className="h-2 w-2 rounded-full bg-lime-300 shadow-[0_0_8px_rgba(190,242,100,0.8)]" />
       </span>
     );
   }
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size, filter: LOGO_FILTER[c] }} />;
+  return <img src={src} alt="" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size }} />;
+}
+
+// Garis bintang di bawah judul
+function Swoosh() {
+  return (
+    <svg viewBox="0 0 300 62" className="-mt-1 ml-auto mr-1 block w-[78%] text-lime drop-shadow-[0_0_14px_rgba(212,255,31,0.5)]" fill="currentColor" aria-hidden>
+      <path d="M0 21C90 17 170 18 232 22C243 19 248 12 253 0C257 14 262 21 300 26C264 30 256 38 249 62C245 42 240 34 226 31C160 25 80 23 0 21Z" />
+    </svg>
+  );
 }
 
 // Label hitung mundur berdasarkan tanggal & jam di WIB (Asia/Jakarta).
@@ -120,120 +110,192 @@ export default function Basket() {
     <>
       <PhotoBackground />
 
-      <main className="mx-auto w-full max-w-md space-y-8 px-4 pb-36 pt-24">
-        <Window title="Basket Registration">
-          <div className="px-3 pb-4 pt-3">
-            <h1 className={`whitespace-nowrap font-pixel uppercase leading-[0.6] ${RESCHEDULED ? "text-[min(calc((100vw-4rem)*0.245),5.9rem)]" : "text-[min(calc((100vw-4rem)*0.41),9.8rem)]"}`}>
-              {head}
-              <br />
-              <span className="text-os-blue">{date}</span>
-            </h1>
+      <main className="mx-auto w-full max-w-md px-5 pb-36 pt-6">
+        <p className="flex items-center justify-between text-[15px] font-semibold text-neutral-200">
+          <span>{emoji} Basket Registration</span>
+          {!RESCHEDULED && (
+            <span className="flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-lime shadow-[0_0_10px_2px_rgba(212,255,31,0.8)]" />
+              Live
+            </span>
+          )}
+        </p>
 
-            {RESCHEDULED ? (
-              <div role="status" className="sunken mt-5 px-3 py-3">
-                <p className="font-pixel text-3xl leading-7 text-os-red">Di-reschedule</p>
-                <p className="mt-1 leading-snug">{RESCHEDULE_NOTE}</p>
-              </div>
-            ) : (
-              <div className="mt-5 flex items-end justify-between gap-3">
-                <div className="min-w-0 leading-snug">
-                  <p className="font-medium">{EVENT_INFO.when}</p>
-                  <a
-                    href={EVENT_INFO.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-block text-balance text-[#005a9e] underline underline-offset-2"
-                  >
-                    {EVENT_INFO.place}
-                  </a>
-                </div>
-                {countdown && (
-                  <span className="bevel shrink-0 bg-os-red px-2.5 py-1 font-pixel text-2xl leading-6 text-white">
-                    {countdown}
-                  </span>
-                )}
-              </div>
-            )}
+        <h1
+          className={`-ml-1 mt-4 whitespace-nowrap font-display font-extrabold uppercase italic leading-[0.78] tracking-[-0.03em] ${
+            RESCHEDULED ? "text-[min(calc((100vw-2.5rem)*0.235),6rem)]" : "text-[min(calc((100vw-2.5rem)*0.385),9.8rem)]"
+          }`}
+        >
+          {head}
+          <br />
+          <span className="glow-text text-lime">{date}</span>
+        </h1>
+        <Swoosh />
+
+        {/* Jadwal & lokasi (atau banner reschedule) */}
+        {RESCHEDULED ? (
+          <div
+            role="status"
+            className="mt-5 rounded-2xl border border-amber-300/40 bg-amber-300/10 px-4 py-3.5 text-amber-100 backdrop-blur-md"
+          >
+            <p className="flex items-center gap-2 font-display text-xl font-extrabold uppercase tracking-wide text-amber-300">
+              <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <rect x="3" y="4.5" width="18" height="16" rx="3" />
+                <path d="M3 9.5h18M8 3v3M16 3v3" />
+              </svg>
+              Di-reschedule
+            </p>
+            <p className="mt-1 text-[15px] leading-snug">{RESCHEDULE_NOTE}</p>
           </div>
-        </Window>
+        ) : (
+        <div className="mt-3 space-y-1.5 text-base font-medium text-white">
+          <p className="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-lime" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            {EVENT_INFO.when}
+            {countdown && (
+              <span className="ml-auto shrink-0 -skew-x-12 bg-lime px-3 py-0.5 font-display text-lg font-extrabold uppercase italic leading-6 text-black">
+                {countdown}
+              </span>
+            )}
+          </p>
+          <a
+            href={EVENT_INFO.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 underline decoration-white/30 underline-offset-4 active:opacity-70"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-lime" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            {EVENT_INFO.place}
+          </a>
+        </div>
+
+        )}
 
         {!RESCHEDULED && (
           <>
-            <Window title="Slot pemain">
-              <div className="px-3 pb-3 pt-4">
-                <p className="flex items-end gap-3 font-pixel">
-                  <span className="text-[8.5rem] leading-[0.6] tabular-nums">{count ?? "–"}</span>
-                  <span className="text-4xl leading-[0.75]">/ {TARGET} minimal</span>
-                </p>
+          {/* Counter */}
+          <section className="glass mt-6 rounded-2xl p-5">
+            <div className="flex items-end gap-3">
+              <span className={`font-display text-[8.5rem] font-extrabold italic leading-[0.78] tracking-[-0.03em] tabular-nums ${reached ? "glow-text text-lime" : ""}`}>
+                {count ?? "–"}
+              </span>
+              <span className="pb-1 font-display text-3xl font-extrabold uppercase italic leading-[0.9] text-neutral-300">
+                / {TARGET}
+                <br />
+                minimal
+              </span>
+            </div>
 
-                <div className="sunken mt-5 grid gap-[3px] p-[5px]" style={{ gridTemplateColumns: `repeat(${TARGET}, minmax(0, 1fr))` }}>
-                  {Array.from({ length: TARGET }, (_, i) => (
-                    <span key={i} className={`h-5 ${i < (count ?? 0) ? "bg-os-blue" : ""}`} />
-                  ))}
-                </div>
+            <div className="mt-5 grid gap-1" style={{ gridTemplateColumns: `repeat(${TARGET}, minmax(0, 1fr))` }}>
+              {Array.from({ length: TARGET }, (_, i) => (
+                <span
+                  key={i}
+                  className={`h-8 ${
+                    i < (count ?? 0)
+                      ? "slot-in bg-lime shadow-[0_0_12px_rgba(212,255,31,0.45)]"
+                      : "bg-white/10"
+                  }`}
+                  style={{ transform: "skewX(-14deg)", animationDelay: `${i * 45}ms` }}
+                />
+              ))}
+            </div>
 
-                {count !== null && (
-                  <p className="mt-3 text-lg font-bold leading-snug">
-                    {reached ? `✅ Minimal ${TARGET} tercapai, jadi jalan!` : `Kurang ${TARGET - count} orang lagi biar jalan`}
-                  </p>
-                )}
+            {count !== null && (
+              <p className={`mt-4 text-balance font-display text-[1.55rem] font-extrabold uppercase italic leading-none ${reached ? "text-lime" : "text-white"}`}>
+                {reached ? `✅ Minimal ${TARGET} tercapai, jadi jalan!` : `Kurang ${TARGET - count} orang lagi biar jalan`}
+              </p>
+            )}
 
-                {perCategory.length > 0 && (
-                  <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
-                    {perCategory.map(({ c, n }) => (
-                      <span key={c} className="flex items-center gap-1.5">
-                        <Logo c={c} size={20} />
-                        {c} <b>{n}</b>
-                      </span>
-                    ))}
-                  </p>
-                )}
+            {perCategory.length > 0 && (
+              <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-neutral-300">
+                {perCategory.map(({ c, n }) => (
+                  <span key={c} className="flex items-center gap-1.5">
+                    <Logo c={c} size={20} />
+                    {c} <b className="font-semibold text-white">{n}</b>
+                  </span>
+                ))}
+              </p>
+            )}
+          </section>
 
-                <a
-                  href={FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="button bevel mt-4 block py-3.5 text-center font-pixel text-[2.1rem] leading-7"
-                >
-                  Daftar sekarang
-                </a>
-              </div>
-            </Window>
-
-            <Window title="Peserta">
-              <div className="sunken mt-1">
-                {loadError && <p className="px-3 py-3 text-os-red">Gagal memuat daftar. Dicoba lagi otomatis.</p>}
-                {rows === null && !loadError && <p className="px-3 py-3">Memuat…</p>}
-                {rows?.length === 0 && <p className="px-3 py-3">Belum ada yang daftar.</p>}
-                {rows && rows.length > 0 && (
-                  <>
-                    <div className="grid grid-cols-[2.5rem_1fr_7.75rem] border-b-2 border-ink bg-[#d6d3ce] text-sm font-bold">
-                      <span className="py-1.5 text-center">No</span>
-                      <span className="border-l border-ink px-2.5 py-1.5">Nama</span>
-                      <span className="border-l border-ink px-2.5 py-1.5">Komunitas</span>
-                    </div>
-                    <ol>
-                      {rows.map((r, i) => (
-                        <li key={r.id} className="grid grid-cols-[2.5rem_1fr_7.75rem] border-b border-os-gray last:border-b-0">
-                          <span className="grid place-items-center font-pixel text-[1.7rem] leading-none tabular-nums text-os-blue">{i + 1}</span>
-                          <div className="min-w-0 border-l border-os-gray px-2.5 py-2.5">
-                            <p className="break-words text-[17px] font-medium leading-tight">{r.name}</p>
-                            {r.detail && <p className="mt-0.5 break-words text-sm leading-snug text-[#555]">{r.detail}</p>}
-                          </div>
-                          <div className="flex items-center gap-2 border-l border-os-gray px-2.5 py-2.5 text-sm leading-tight">
-                            <Logo c={r.category} size={24} />
-                            {r.category}
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
-                  </>
-                )}
-              </div>
-            </Window>
           </>
         )}
+
+        {/* List: disembunyikan saat reschedule */}
+        {!RESCHEDULED && (
+          <section className="mt-9">
+            <h2 className="mb-2 font-display text-[2.6rem] font-extrabold uppercase italic leading-none tracking-[-0.02em]">
+              Peserta
+            </h2>
+            {loadError && <p className="mb-3 px-1 text-sm text-red-400">Gagal memuat daftar. Dicoba lagi otomatis.</p>}
+            {rows === null && !loadError && <p className="px-1 text-sm text-neutral-500">Memuat…</p>}
+            {rows && (
+              <div className="glass overflow-hidden rounded-2xl">
+                {/* Header kolom */}
+                <div className="grid grid-cols-[2.5rem_1fr_8.5rem] max-[359px]:grid-cols-[2rem_1fr_7.1rem] bg-white/[0.07] text-[13px] font-semibold text-neutral-300">
+                  <span className="px-2 py-2 text-center">No</span>
+                  <span className="border-l border-white/10 px-3 py-2">Nama</span>
+                  <span className="border-l border-white/10 px-3 py-2">Komunitas</span>
+                </div>
+                <ol>
+                  {rows.map((r, i) => (
+                    <li key={r.id} className="grid grid-cols-[2.5rem_1fr_8.5rem] max-[359px]:grid-cols-[2rem_1fr_7.1rem] border-t border-white/10">
+                      <span className="flex items-center justify-center px-2 py-3 font-display text-[1.7rem] font-extrabold italic leading-none tabular-nums text-lime">
+                        {i + 1}
+                      </span>
+                      <div className="flex min-w-0 flex-col justify-center border-l border-white/10 px-3 py-3 max-[359px]:px-2">
+                        <p className="break-words font-serif text-[1.45rem] italic leading-[1.05] tracking-[0.005em]">{r.name}</p>
+                        {r.detail && <p className="mt-0.5 break-words text-sm leading-snug text-neutral-300">{r.detail}</p>}
+                      </div>
+                      <div className="flex items-center gap-2 border-l border-white/10 px-3 py-3 max-[359px]:gap-1.5 max-[359px]:px-2">
+                        <Logo c={r.category} size={26} />
+                        <span className={`font-display text-[0.95rem] font-semibold uppercase leading-[1.05] tracking-wide ${CATEGORY_STYLE[r.category].split(" ")[1]}`}>
+                          {r.category}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                  {/* Slot kosong berikutnya, langsung ke form */}
+                  <li className="border-t border-white/10">
+                    <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className="grid grid-cols-[2.5rem_1fr_auto] max-[359px]:grid-cols-[2rem_1fr_auto] items-center bg-lime/10 active:bg-lime/20">
+                      <span className="py-4 text-center font-display text-[1.7rem] font-extrabold italic leading-none tabular-nums text-lime/60">
+                        {rows.length + 1}
+                      </span>
+                      <span className="border-l border-white/10 px-3 py-4 font-serif text-[1.6rem] italic leading-[1.05] text-lime">
+                        {rows.length === 0 ? "Jadi yang pertama" : "Nama lo di sini"}
+                      </span>
+                      <span className="pr-4 text-lime">
+                        <Arrow />
+                      </span>
+                    </a>
+                  </li>
+                </ol>
+              </div>
+            )}
+          </section>
+        )}
       </main>
+
+      {/* Tombol daftar selalu kelihatan di bawah layar */}
+      {!RESCHEDULED && (
+        <div className="fixed inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#05060a] via-[#05060a]/80 to-transparent px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-10">
+          <a
+            href={FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto flex max-w-[25.5rem] items-center justify-between rounded-2xl bg-lime px-5 py-4 font-display text-[1.75rem] font-extrabold uppercase italic leading-none text-black shadow-[0_8px_36px_-6px_rgba(212,255,31,0.5)] active:opacity-80"
+          >
+            Daftar sekarang
+            <Arrow />
+          </a>
+        </div>
+      )}
     </>
   );
 }

@@ -27,6 +27,14 @@ export const DETAIL_FIELD: Record<Category, { label: string; placeholder: string
   "Belum bergabung": null,
 };
 
+// Titik + label kategori (selaras emoji di form: biru/oranye/ungu).
+export const CATEGORY_STYLE: Record<Category, string> = {
+  Youth: "bg-sky-400 text-sky-300",
+  College: "bg-orange-400 text-orange-300",
+  Cool: "bg-fuchsia-400 text-fuchsia-300",
+  "Belum bergabung": "bg-lime-300 text-lime-200",
+};
+
 // Logo komunitas (public/logo). Belum bergabung tidak punya logo.
 export const CATEGORY_LOGO: Record<Category, string | null> = {
   Youth: "/logo/youth.png",

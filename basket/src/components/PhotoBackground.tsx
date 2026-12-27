@@ -18,7 +18,7 @@ function Column({ ids, dir }: { ids: number[]; dir: "up" | "down" }) {
                 src={`/bg/${id}.jpg`}
                 alt=""
                 decoding="async"
-                className="w-full border-2 border-ink object-cover"
+                className="w-full rounded-2xl object-cover shadow-[0_18px_40px_-10px_rgba(0,0,0,0.8)]"
               />
             ))}
           </div>
@@ -31,11 +31,11 @@ function Column({ ids, dir }: { ids: number[]; dir: "up" | "down" }) {
 export default function PhotoBackground() {
   return (
     <>
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#f0f0f0]">
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#05060a]">
         {/* Bidang foto dimiringkan dalam perspektif 3D */}
         <div className="absolute inset-0" style={{ perspective: "900px", perspectiveOrigin: "50% 40%" }}>
           <div
-            className="absolute -inset-x-[22%] -inset-y-[30%] grid grid-cols-2 gap-5 px-3 opacity-[0.9]"
+            className="absolute -inset-x-[22%] -inset-y-[30%] grid grid-cols-2 gap-5 px-3 opacity-[0.62] saturate-[0.9]"
             style={{ transform: "rotateX(22deg) rotateY(-16deg) rotateZ(6deg) scale(1.15)" }}
           >
             <Column ids={LEFT} dir="up" />
@@ -44,10 +44,12 @@ export default function PhotoBackground() {
             </div>
           </div>
         </div>
-        {/* Grain + garis layar CRT, cuma di latar supaya teks tetap tajam */}
-        <div className="grain absolute" />
-        <div className="scanlines absolute inset-0" />
+        {/* Gradient gelap + glow supaya teks tetap terbaca */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#05060a]/55 via-[#05060a]/40 to-[#05060a]/80" />
+        <div className="absolute -left-32 -top-40 h-[26rem] w-[26rem] rounded-full bg-lime/20 blur-[110px]" />
       </div>
+      {/* Grain di atas semuanya (statis, tidak menghalangi klik) */}
+      <div aria-hidden className="grain pointer-events-none fixed z-50" />
     </>
   );
 }
