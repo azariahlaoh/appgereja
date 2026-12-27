@@ -1,20 +1,20 @@
-export const EVENT_TITLE = "🏀 Basket 11 Dec";
+export const EVENT_TITLE = "🏀 Basket 28 Dec";
 export const TARGET = 15;
 
 // Saklar reschedule: true = banner "di-reschedule" + tombol daftar dinonaktifkan.
 // Kalau jadwal baru sudah ada: isi EVENT_* di bawah, lalu set false.
-export const RESCHEDULED = true;
+export const RESCHEDULED = false;
 export const RESCHEDULE_NOTE =
   "Basket 11 Des di-reschedule. Pendaftaran belum dibuka, jadwal baru akan diumumkan.";
 
 // Tanggal event (WIB) untuk hitung mundur.
-export const EVENT_DATE = "2026-12-11"; // YYYY-MM-DD
+export const EVENT_DATE = "2026-12-28"; // YYYY-MM-DD
 export const EVENT_END_HOUR = 20; // setelah jam ini (WIB) dianggap selesai
 
 export const EVENT_INFO = {
-  when: "Jumat, 11 Des · 18.00 – 20.00",
-  place: "Raffles Pondok Indah Court D (Outdoor)",
-  mapsUrl: "https://maps.app.goo.gl/mCPbtaG3ZgazuYBC6",
+  when: "Senin, 28 Des · 18.00 – 20.00",
+  place: "Raffles Court Indoor, Pondok Indah",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Raffles+Court+Indoor+Pondok+Indah",
 };
 
 export const CATEGORIES = ["Youth", "College", "Cool", "Belum bergabung"] as const;
@@ -43,6 +43,6 @@ export const CATEGORY_LOGO: Record<Category, string | null> = {
   "Belum bergabung": null,
 };
 
-export const FORM_URL = "https://forms.gle/QVXyevGCEmLtinJC7";
-export const SHEET_ID = "1b8fnhTWUVfL5AmsxZLdu9mQs-0z9-p3dSWbN84MgYVo";
+export const FORM_URL = "https://forms.gle/AYAnuYFYcnnP2pXp6";
+export const SHEET_ID = "1VZV5ZCtrBAvHV0TlvJibAGjoD3HPWtCgBpPOukT7bBk";
 export const SHEET_NAME = "Form Responses 1";
