@@ -1,6 +1,10 @@
 export const EVENT_TITLE = "🏀 Basket 28 Dec";
 export const TARGET = 15;
 
+// Saklar tutup pendaftaran: true = tombol daftar hilang, pesan closed muncul.
+export const CLOSED = true;
+export const CLOSED_NOTE = "Feel free to nonton sama teman. See u basket selanjutnya!";
+
 // Saklar reschedule: true = banner "di-reschedule" + tombol daftar dinonaktifkan.
 // Kalau jadwal baru sudah ada: isi EVENT_* di bawah, lalu set false.
 export const RESCHEDULED = false;

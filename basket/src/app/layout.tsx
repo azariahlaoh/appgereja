@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { EVENT_INFO, EVENT_TITLE, RESCHEDULED, RESCHEDULE_NOTE } from "@/config";
+import { CLOSED, CLOSED_NOTE, EVENT_INFO, EVENT_TITLE, RESCHEDULED, RESCHEDULE_NOTE } from "@/config";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/800.css";
 import "@fontsource/barlow-condensed/800-italic.css";
@@ -10,6 +10,8 @@ import "./globals.css";
 const TITLE = RESCHEDULED ? "🏀 Basket — Di-reschedule" : EVENT_TITLE;
 const DESCRIPTION = RESCHEDULED
   ? RESCHEDULE_NOTE
+  : CLOSED
+  ? `Pendaftaran closed. ${CLOSED_NOTE}`
   : `${EVENT_INFO.when} · ${EVENT_INFO.place}. Lihat siapa yang sudah daftar dan daftar sekarang.`;
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL

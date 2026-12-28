@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CATEGORIES, CATEGORY_LOGO, CATEGORY_STYLE, EVENT_DATE, EVENT_END_HOUR, EVENT_INFO, EVENT_TITLE, FORM_URL, RESCHEDULED, RESCHEDULE_NOTE, TARGET } from "@/config";
+import { CATEGORIES, CLOSED, CLOSED_NOTE, CATEGORY_LOGO, CATEGORY_STYLE, EVENT_DATE, EVENT_END_HOUR, EVENT_INFO, EVENT_TITLE, FORM_URL, RESCHEDULED, RESCHEDULE_NOTE, TARGET } from "@/config";
 import PhotoBackground from "@/components/PhotoBackground";
 import type { Peserta } from "@/lib/sheet";
 
@@ -110,7 +110,7 @@ export default function Basket() {
     <>
       <PhotoBackground />
 
-      <main className="mx-auto w-full max-w-md px-5 pb-36 pt-6">
+      <main className={`mx-auto w-full max-w-md px-5 pt-6 ${CLOSED ? "pb-14" : "pb-36"}`}>
         <p className="flex items-center justify-between text-[15px] font-semibold text-neutral-200">
           <span>{emoji} Basket Registration</span>
           {!RESCHEDULED && (
@@ -179,6 +179,13 @@ export default function Basket() {
 
         {!RESCHEDULED && (
           <>
+          {CLOSED && (
+            <div role="status" className="mt-6 rounded-2xl bg-lime px-5 py-4 text-black shadow-[0_8px_36px_-6px_rgba(212,255,31,0.5)]">
+              <p className="font-display text-[2.1rem] font-extrabold uppercase italic leading-none">Pendaftaran closed</p>
+              <p className="mt-2 text-base font-semibold leading-snug">{CLOSED_NOTE}</p>
+            </div>
+          )}
+
           {/* Counter */}
           <section className="glass mt-6 rounded-2xl p-5">
             <div className="flex items-end gap-3">
@@ -262,6 +269,7 @@ export default function Basket() {
                     </li>
                   ))}
                   {/* Slot kosong berikutnya, langsung ke form */}
+                  {!CLOSED && (
                   <li className="border-t border-white/10">
                     <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className="grid grid-cols-[2.5rem_1fr_auto] max-[359px]:grid-cols-[2rem_1fr_auto] items-center bg-lime/10 active:bg-lime/20">
                       <span className="py-4 text-center font-display text-[1.7rem] font-extrabold italic leading-none tabular-nums text-lime/60">
@@ -275,6 +283,7 @@ export default function Basket() {
                       </span>
                     </a>
                   </li>
+                  )}
                 </ol>
               </div>
             )}
@@ -283,7 +292,7 @@ export default function Basket() {
       </main>
 
       {/* Tombol daftar selalu kelihatan di bawah layar */}
-      {!RESCHEDULED && (
+      {!RESCHEDULED && !CLOSED && (
         <div className="fixed inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#05060a] via-[#05060a]/80 to-transparent px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-10">
           <a
             href={FORM_URL}
